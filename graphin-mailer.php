@@ -1,0 +1,39 @@
+<?php
+/**
+ * Plugin Name:  Graph'in Mailer
+ * Plugin URI:   https://www.graph-in.fr/
+ * Description:  Transport SMTP authentifié et autonome pour tous les mails sortants du site (formulaires Enfold, WooCommerce, cœur WordPress). Configuration no-code, mot de passe chiffré et stocké hors base de données. Aucune dépendance à un service tiers.
+ * Version:      1.0.1
+ * Author:       Graph'in
+ * Author URI:   https://www.graph-in.fr/
+ * License:      GPL-2.0-or-later
+ * Text Domain:  graphin-mailer
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+// Le chargeur mu-plugin inclut ce fichier avant les extensions classiques :
+// on évite ainsi un double chargement lorsque l'extension est aussi active.
+if ( defined( 'GRAPHIN_MAILER_VERSION' ) ) {
+	return;
+}
+
+define( 'GRAPHIN_MAILER_VERSION', '1.0.1' );
+define( 'GRAPHIN_MAILER_FILE', __FILE__ );
+define( 'GRAPHIN_MAILER_DIR', plugin_dir_path( __FILE__ ) );
+
+require_once GRAPHIN_MAILER_DIR . 'includes/class-graphin-crypto.php';
+require_once GRAPHIN_MAILER_DIR . 'includes/class-graphin-config.php';
+require_once GRAPHIN_MAILER_DIR . 'includes/class-graphin-settings.php';
+require_once GRAPHIN_MAILER_DIR . 'includes/class-graphin-transport.php';
+require_once GRAPHIN_MAILER_DIR . 'includes/class-graphin-persistence.php';
+require_once GRAPHIN_MAILER_DIR . 'includes/class-graphin-admin.php';
+
+Graphin_Mailer_Transport::init();
+Graphin_Mailer_Persistence::init();
+
+if ( is_admin() ) {
+	Graphin_Mailer_Admin::init();
+}
+
+register_activation_hook( __FILE__, array( 'Graphin_Mailer_Persistence', 'install_loader' ) );
