@@ -127,6 +127,17 @@ class Graphin_Mailer_Admin {
 					'Le fichier <code>wp-config.php</code> n\'est pas accessible en écriture : l\'enregistrement du mot de passe échouera. Passez-le temporairement en droits 644.'
 				);
 			}
+
+			$exposed = array_map( 'basename', Graphin_Mailer_Config::legacy_backups() );
+
+			if ( $exposed ) {
+				self::notice(
+					'error',
+					'Copies de <code>wp-config.php</code> téléchargeables depuis le web, que l\'extension n\'a pas pu supprimer : <code>'
+					. esc_html( implode( ', ', $exposed ) )
+					. '</code>. Supprimez-les par FTP.'
+				);
+			}
 			?>
 
 			<form method="post">

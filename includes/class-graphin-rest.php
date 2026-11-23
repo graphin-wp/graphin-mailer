@@ -90,6 +90,7 @@ class Graphin_Mailer_Rest {
 			'ready'                 => (bool) Graphin_Mailer_Settings::is_ready(),
 			'has_password'          => (bool) Graphin_Mailer_Config::get_secret(),
 			'wp_config_writable'    => (bool) Graphin_Mailer_Config::is_writable(),
+			'exposed_backups'       => count( Graphin_Mailer_Config::legacy_backups() ),
 			'preset'                => $settings['preset'],
 			'host'                  => $settings['host'],
 			'port'                  => (int) $settings['port'],

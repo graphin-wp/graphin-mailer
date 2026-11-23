@@ -4,6 +4,31 @@ Chaque nouvelle version s'ajoute en haut de ce fichier. Pour publier :
 changer le numéro dans l'en-tête du fichier principal (Version: et la constante),
 ajouter une entrée ici, puis Commit et Push dans GitHub Desktop.
 
+## 1.1.1 (2026-11-23)
+
+Correctif de sécurité : la copie de secours de `wp-config.php` n'est plus jamais
+téléchargeable.
+
+- Avant : chaque enregistrement du mot de passe laissait une copie
+  `wp-config-graphin-AAAAMMJJHHMMSS.bak` à côté de `wp-config.php`, dans la racine web.
+  Apache la servait en clair (HTTP 200), avec les identifiants de la base de données.
+  Les copies s'accumulaient à chaque enregistrement.
+- La copie est maintenant rangée dans le dossier parent de la racine web (sur OVH, le
+  dossier personnel au-dessus de `www/`) quand PHP peut y écrire, sinon à côté de
+  `wp-config.php`. Dans les deux cas elle porte un nom en `.php`
+  (`wp-config-graphin-<empreinte>.php`) et sa première ligne est `<?php exit;` : appelée
+  par le web, elle renvoie une page vide.
+- Une seule copie est gardée : l'état d'avant la dernière écriture réussie.
+- Si la copie ne peut pas être écrite (disque plein), `wp-config.php` n'est pas modifié.
+  Une écriture incomplète de `wp-config.php` est signalée, avec le chemin de la copie.
+- Mise à jour : les anciennes copies `.bak` de la 1.1.0 sont supprimées au premier
+  chargement de la 1.1.1. Si l'extension n'a pas pu les supprimer, la page de réglages
+  les signale et `GET /status` renvoie leur nombre (`exposed_backups`).
+- La suppression de l'extension efface aussi sa copie de secours.
+- Le retrait de la constante ne laisse plus une ligne vide de plus dans `wp-config.php`
+  à chaque enregistrement.
+- Test : `php tests/test-config.php` (sans WordPress).
+
 ## 1.1.0 (2026-11-02)
 
 Ajout d'une API REST de configuration, pour régler le plugin à distance sans passer par
