@@ -23,8 +23,7 @@ class Graphin_Mailer_Admin {
 	}
 
 	/**
-	 * Point d'entrée permanent dans la barre d'outils : l'extension étant
-	 * masquée de la liste, c'est le raccourci visible en toutes circonstances.
+	 * Point d'entrée permanent dans la barre d'outils, visible en toutes circonstances.
 	 */
 	public static function admin_bar( $bar ) {
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -259,9 +258,9 @@ class Graphin_Mailer_Admin {
 
 			<h2 class="title">Désinstallation</h2>
 			<p class="description" style="max-width:60em">
-				L'extension est volontairement masquée de la liste des extensions et chargée par un fichier
-				<code>mu-plugins/graphin-mailer-loader.php</code>. Ce bouton retire ce chargeur, efface le mot de passe
-				de <code>wp-config.php</code> et rend l'extension à nouveau visible et désactivable.
+				L'extension est chargée par un fichier <code>mu-plugins/graphin-mailer-loader.php</code>, ce qui la garde active
+				même si on la désactive dans la liste des extensions. Ce bouton retire ce chargeur, efface le mot de passe
+				de <code>wp-config.php</code> et rend l'extension à nouveau désactivable.
 			</p>
 			<form method="post" onsubmit="return confirm('Retirer le chargeur permanent et effacer le mot de passe enregistré ?');">
 				<?php wp_nonce_field( 'graphin_mailer', 'graphin_nonce' ); ?>

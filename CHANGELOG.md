@@ -4,6 +4,15 @@ Chaque nouvelle version s'ajoute en haut de ce fichier. Pour publier :
 changer le numéro dans l'en-tête du fichier principal (Version: et la constante),
 ajouter une entrée ici, puis Commit et Push dans GitHub Desktop.
 
+## 1.1.3 (2026-12-07)
+
+L'extension n'est plus masquée dans la liste des extensions : elle y apparaît comme les autres
+et reçoit sa mise à jour comme les autres.
+
+- Le filtre qui la retirait de la liste et la constante `GRAPHIN_MAILER_REVEAL` disparaissent.
+- Le chargeur permanent (mu-plugin) reste : le transport SMTP continue de fonctionner même si
+  l'extension est désactivée. Le lien « Désactiver » reste retiré tant que le chargeur est là.
+
 ## 1.1.2 (2026-12-07)
 
 Mises à jour automatiques depuis les releases GitHub.
@@ -14,7 +23,6 @@ Mises à jour automatiques depuis les releases GitHub.
   publication de la release.
 - Arrêt des installations automatiques : `define( 'GRAPHIN_AUTOUPDATE', false );` dans
   `wp-config.php`, ou le filtre `graphin_updater_auto`. Le bouton manuel reste disponible.
-- L'extension reste masquée de la liste des extensions, comme avant.
 - Aucun changement du transport SMTP.
 - Tests : `php tests/test-updater.php` (sans WordPress).
 

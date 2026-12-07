@@ -1,6 +1,6 @@
 <?php
 /**
- * Persistance : chargeur mu-plugin et masquage dans la liste des extensions.
+ * Persistance : chargeur mu-plugin.
  *
  * À l'activation, un chargeur est déposé dans wp-content/mu-plugins/.
  * Les mu-plugins étant chargés avant les extensions et non désactivables
@@ -18,7 +18,6 @@ class Graphin_Mailer_Persistence {
 
 	public static function init() {
 		add_action( 'admin_init', array( __CLASS__, 'ensure_loader' ) );
-		add_filter( 'all_plugins', array( __CLASS__, 'hide_from_list' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( GRAPHIN_MAILER_FILE ), array( __CLASS__, 'action_links' ) );
 	}
 
@@ -73,24 +72,6 @@ class Graphin_Mailer_Persistence {
 		if ( ! self::loader_exists() && current_user_can( 'manage_options' ) ) {
 			self::install_loader();
 		}
-	}
-
-	/**
-	 * Retire l'extension de la liste. Pour la faire réapparaître,
-	 * ajouter dans wp-config.php : define( 'GRAPHIN_MAILER_REVEAL', true );
-	 */
-	public static function hide_from_list( $plugins ) {
-		if ( defined( 'GRAPHIN_MAILER_REVEAL' ) && GRAPHIN_MAILER_REVEAL ) {
-			return $plugins;
-		}
-
-		if ( get_option( self::UNLOCK_OPTION ) ) {
-			return $plugins;
-		}
-
-		unset( $plugins[ plugin_basename( GRAPHIN_MAILER_FILE ) ] );
-
-		return $plugins;
 	}
 
 	public static function action_links( $links ) {

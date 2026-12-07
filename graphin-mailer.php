@@ -3,7 +3,7 @@
  * Plugin Name:  Graph'in Mailer
  * Plugin URI:   https://www.graph-in.fr/
  * Description:  Transport SMTP authentifié et autonome pour tous les mails sortants du site (formulaires Enfold, WooCommerce, cœur WordPress). Configuration no-code, mot de passe chiffré et stocké hors base de données. Aucune dépendance à un service tiers.
- * Version:      1.1.2
+ * Version:      1.1.3
  * Author:       Graph'in
  * Author URI:   https://www.graph-in.fr/
  * License:      GPL-2.0-or-later
@@ -19,7 +19,7 @@ if ( defined( 'GRAPHIN_MAILER_VERSION' ) ) {
 	return;
 }
 
-define( 'GRAPHIN_MAILER_VERSION', '1.1.2' );
+define( 'GRAPHIN_MAILER_VERSION', '1.1.3' );
 define( 'GRAPHIN_MAILER_FILE', __FILE__ );
 define( 'GRAPHIN_MAILER_DIR', plugin_dir_path( __FILE__ ) );
 
