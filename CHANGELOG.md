@@ -4,6 +4,20 @@ Chaque nouvelle version s'ajoute en haut de ce fichier. Pour publier :
 changer le numéro dans l'en-tête du fichier principal (Version: et la constante),
 ajouter une entrée ici, puis Commit et Push dans GitHub Desktop.
 
+## 1.1.2 (2026-12-07)
+
+Mises à jour automatiques depuis les releases GitHub.
+
+- Nouvelle classe `includes/class-graphin-gh-updater.php`, la même que dans Graph'in Code et
+  Graph'in Object Cache : l'extension propose ses nouvelles versions à WordPress, vérifie
+  l'empreinte SHA-256 du zip avant de l'installer, et l'installe seule 24 h après la
+  publication de la release.
+- Arrêt des installations automatiques : `define( 'GRAPHIN_AUTOUPDATE', false );` dans
+  `wp-config.php`, ou le filtre `graphin_updater_auto`. Le bouton manuel reste disponible.
+- L'extension reste masquée de la liste des extensions, comme avant.
+- Aucun changement du transport SMTP.
+- Tests : `php tests/test-updater.php` (sans WordPress).
+
 ## 1.1.1 (2026-11-23)
 
 Correctif de sécurité : la copie de secours de `wp-config.php` n'est plus jamais
